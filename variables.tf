@@ -14,6 +14,10 @@ Optional:
     - resource_types_scope
     - tag_key_scope
     - tag_value_scope
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +32,11 @@ EOT
     resource_types_scope        = optional(set(string))
     tag_key_scope               = optional(string)
     tag_value_scope             = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
